@@ -1,0 +1,228 @@
+[
+  {
+    "review_id": "REV-396333",
+    "case_id": "CASE-001",
+    "decision": "Accepted",
+    "human_decision": "Accepted",
+    "ai_root_cause": "Switchport FastEthernet0/5 connecting WS-101 is assigned to default VLAN 1 instead of Logistics VLAN 20",
+    "ai_diagnosis": "Switchport FastEthernet0/5 connecting WS-101 is assigned to default VLAN 1 instead of Logistics VLAN 20",
+    "ai_confidence": "High",
+    "ai_evidence": [
+      "show output: \"1    default                          active    Fa0/1, Fa0/2, Fa0/5, Fa0/6\"",
+      "show output: \"20   Logistics                        active    Fa0/11, Fa0/12\"",
+      "show output: \"FastEthernet0/5        unassigned      YES unset  up  up\""
+    ],
+    "human_correction": "",
+    "corrected_diagnosis": "",
+    "reason": "Verified and confirmed during automated E2E test run",
+    "reason_for_correction": "Verified and confirmed during automated E2E test run",
+    "reviewer_notes": "Verified and confirmed during automated E2E test run",
+    "final_resolution": "Verified in lab",
+    "next_command": "show interfaces FastEthernet0/5 switchport",
+    "suggested_fix": [
+      "Switch-SW1(config)# interface FastEthernet0/5",
+      "Switch-SW1(config-if)# switchport mode access",
+      "Switch-SW1(config-if)# switchport access vlan 20",
+      "Switch-SW1(config-if)# end"
+    ],
+    "reviewer": "Senior NetOps Lead",
+    "timestamp": "2026-10-30T21:23:16.333Z"
+  },
+  {
+    "review_id": "REV-261473",
+    "case_id": "CASE-001",
+    "decision": "Accepted",
+    "human_decision": "Accepted",
+    "ai_root_cause": "Switchport FastEthernet0/5 connecting WS-101 is assigned to default VLAN 1 instead of Logistics VLAN 20",
+    "ai_diagnosis": "Switchport FastEthernet0/5 connecting WS-101 is assigned to default VLAN 1 instead of Logistics VLAN 20",
+    "ai_confidence": "High",
+    "ai_evidence": [
+      "show output: \"1    default                          active    Fa0/1, Fa0/2, Fa0/5, Fa0/6\"",
+      "show output: \"20   Logistics                        active    Fa0/11, Fa0/12\"",
+      "show output: \"FastEthernet0/5        unassigned      YES unset  up  up\""
+    ],
+    "human_correction": "",
+    "corrected_diagnosis": "",
+    "reason": "Verified and confirmed during automated E2E test run",
+    "reason_for_correction": "Verified and confirmed during automated E2E test run",
+    "reviewer_notes": "Verified and confirmed during automated E2E test run",
+    "final_resolution": "Verified in lab",
+    "next_command": "show interfaces FastEthernet0/5 switchport",
+    "suggested_fix": [
+      "Switch-SW1(config)# interface FastEthernet0/5",
+      "Switch-SW1(config-if)# switchport mode access",
+      "Switch-SW1(config-if)# switchport access vlan 20",
+      "Switch-SW1(config-if)# end"
+    ],
+    "reviewer": "Senior NetOps Lead",
+    "timestamp": "2026-08-31T08:51:01.473Z"
+  },
+  {
+    "review_id": "REV-101",
+    "case_id": "CASE-001",
+    "decision": "Accepted",
+    "human_decision": "Accepted",
+    "ai_root_cause": "Switchport Fa0/5 connecting WS-101 is assigned to default VLAN 1 instead of Logistics VLAN 20",
+    "ai_diagnosis": "Switchport Fa0/5 connecting WS-101 is assigned to default VLAN 1 instead of Logistics VLAN 20",
+    "ai_confidence": "High",
+    "ai_evidence": [
+      "Switch-SW1 'show vlan brief' shows Fa0/5 assigned to default VLAN 1",
+      "Logistics VLAN 20 is configured on ports Fa0/11 and Fa0/12, isolating WS-101 from the file server",
+      "show ip interface brief confirms FastEthernet0/5 is up/up at Layer 1/2"
+    ],
+    "next_command": "show interfaces FastEthernet0/5 switchport",
+    "suggested_fix": [
+      "Switch-SW1(config)# interface FastEthernet0/5",
+      "Switch-SW1(config-if)# switchport mode access",
+      "Switch-SW1(config-if)# switchport access vlan 20",
+      "Switch-SW1(config-if)# end"
+    ],
+    "human_correction": "",
+    "corrected_diagnosis": "",
+    "reason": "Accurate root cause identification and precise Cisco IOS switchport configuration remediation.",
+    "reason_for_correction": "",
+    "reviewer_notes": "Verified in Cisco Packet Tracer; ping to Logistics Server 192.168.20.12 restored with 0% packet loss.",
+    "final_resolution": "Port Fa0/5 moved to VLAN 20; ping to 192.168.20.12 successful (5/5 packets).",
+    "reviewer": "Senior NetOps Lead",
+    "timestamp": "2026-08-30T10:15:00.000Z"
+  },
+  {
+    "review_id": "REV-102",
+    "case_id": "CASE-002",
+    "decision": "Accepted",
+    "human_decision": "Accepted",
+    "ai_root_cause": "Native VLAN on SW-Access1 (VLAN 20) does not match SW-Dist1 (VLAN 1) causing untagged frame forwarding errors",
+    "ai_diagnosis": "Native VLAN on SW-Access1 (VLAN 20) does not match SW-Dist1 (VLAN 1) causing untagged frame forwarding errors",
+    "ai_confidence": "High",
+    "ai_evidence": [
+      "SW-Access1 'show interfaces trunk' shows Native vlan 20 on Gi0/1",
+      "SW-Dist1 'show interfaces trunk' shows Native vlan 1 on Gi0/1",
+      "%CDP-4-NATIVE_VLAN_MISMATCH syslog alert logged on Gi0/1"
+    ],
+    "next_command": "show running-config interface GigabitEthernet0/1",
+    "suggested_fix": [
+      "SW-Dist1(config)# interface GigabitEthernet0/1",
+      "SW-Dist1(config-if)# switchport trunk native vlan 20",
+      "SW-Dist1(config-if)# end"
+    ],
+    "human_correction": "",
+    "corrected_diagnosis": "",
+    "reason": "Correctly parsed CDP error log and 802.1Q trunk native VLAN table discrepancy.",
+    "reason_for_correction": "",
+    "reviewer_notes": "Native VLAN standardized to VLAN 20 on both ends; CDP mismatch warnings ceased.",
+    "final_resolution": "Trunk native VLAN synchronized across uplink; spanning-tree stabilized.",
+    "reviewer": "Network Infrastructure Engineer",
+    "timestamp": "2026-08-30T11:40:00.000Z"
+  },
+  {
+    "review_id": "REV-103",
+    "case_id": "CASE-008",
+    "decision": "Edited",
+    "human_decision": "Edited",
+    "ai_root_cause": "AI diagnosed static routing blackhole due to missing default gateway route on upstream router",
+    "ai_diagnosis": "AI diagnosed static routing blackhole due to missing default gateway route on upstream router",
+    "ai_confidence": "Medium",
+    "ai_evidence": [
+      "PC-Finance ping 192.168.40.1 returned destination host unreachable"
+    ],
+    "next_command": "show running-config interface GigabitEthernet0/0.40",
+    "suggested_fix": [
+      "R2(config)# interface GigabitEthernet0/0.40",
+      "R2(config-subif)# no shutdown",
+      "R2(config-subif)# end"
+    ],
+    "human_correction": "Router sub-interface GigabitEthernet0/0.40 was administratively down; execute 'no shutdown'",
+    "corrected_diagnosis": "Router sub-interface GigabitEthernet0/0.40 was administratively down; execute 'no shutdown'",
+    "reason": "AI prematurely escalated to Layer 3 routing failure without inspecting interface operational status.",
+    "reason_for_correction": "AI jumped to Layer 3 routing failure without verifying physical and sub-interface operational status in show ip interface brief.",
+    "reviewer_notes": "Always check show ip interface brief Layer 1/2 status before diagnosing routing protocols.",
+    "final_resolution": "Sub-interface enabled with 'no shutdown'; gateway ping operational (5/5 packets).",
+    "reviewer": "CCIE Reviewer",
+    "timestamp": "2026-08-30T14:20:00.000Z"
+  },
+  {
+    "review_id": "REV-104",
+    "case_id": "CASE-017",
+    "decision": "Accepted",
+    "human_decision": "Accepted",
+    "ai_root_cause": "Router R1 has no default gateway of last resort (ip route 0.0.0.0 0.0.0.0), causing packets to unknown destinations to be discarded",
+    "ai_diagnosis": "Router R1 has no default gateway of last resort (ip route 0.0.0.0 0.0.0.0), causing packets to unknown destinations to be discarded",
+    "ai_confidence": "High",
+    "ai_evidence": [
+      "show ip route displays 'Gateway of last resort is not set'",
+      "Routing table contains only directly connected subnets 192.168.10.0/24 and 203.0.113.0/30",
+      "External Internet IP destinations have no matching route entry"
+    ],
+    "next_command": "show ip route",
+    "suggested_fix": [
+      "R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+      "R1(config)# end"
+    ],
+    "human_correction": "",
+    "corrected_diagnosis": "",
+    "reason": "Accurate root cause and verified next-hop IP 203.0.113.1 from WAN interface Gi0/1 subnet.",
+    "reason_for_correction": "",
+    "reviewer_notes": "Default route added; test ping to 8.8.8.8 succeeded with 5/5 replies.",
+    "final_resolution": "Default static route configured on Gateway R1; Internet connectivity restored.",
+    "reviewer": "Senior NetOps Lead",
+    "timestamp": "2026-08-30T16:05:00.000Z"
+  },
+  {
+    "review_id": "REV-105",
+    "case_id": "CASE-021",
+    "decision": "Edited",
+    "human_decision": "Edited",
+    "ai_root_cause": "AI diagnosed host OS firewall or physical patch cable disconnect on PC-10",
+    "ai_diagnosis": "AI diagnosed host OS firewall or physical patch cable disconnect on PC-10",
+    "ai_confidence": "Low",
+    "ai_evidence": [
+      "Host PC-10 unable to communicate with local subnet"
+    ],
+    "next_command": "show running-config interface GigabitEthernet0/0",
+    "suggested_fix": [
+      "R1(config)# interface GigabitEthernet0/0",
+      "R1(config-if)# no ip access-group 10 in",
+      "R1(config)# interface GigabitEthernet0/1",
+      "R1(config-if)# ip access-group 10 out",
+      "R1(config-if)# end"
+    ],
+    "human_correction": "Standard ACL 10 was incorrectly applied inbound on LAN interface Gi0/0 filtering all local traffic",
+    "corrected_diagnosis": "Standard ACL 10 was incorrectly applied inbound on LAN interface Gi0/0 filtering all local traffic",
+    "reason": "AI blamed client OS without checking Cisco IOS interface access-group bindings.",
+    "reason_for_correction": "AI failed to inspect interface access-group bindings on the local router and assumed client endpoint failure.",
+    "reviewer_notes": "Standard ACLs filter based on source IP only and should be placed as close to the destination as possible (outbound on WAN Gi0/1).",
+    "final_resolution": "ACL 10 relocated to WAN Gi0/1 outbound; local subnet connectivity restored.",
+    "reviewer": "Security Network Engineer",
+    "timestamp": "2026-08-30T17:30:00.000Z"
+  },
+  {
+    "review_id": "REV-106",
+    "case_id": "CASE-025",
+    "decision": "Rejected",
+    "human_decision": "Rejected",
+    "ai_root_cause": "AI diagnosed ISP upstream WAN link failure or DNS resolution timeout",
+    "ai_diagnosis": "AI diagnosed ISP upstream WAN link failure or DNS resolution timeout",
+    "ai_confidence": "Low",
+    "ai_evidence": [
+      "show ip nat translations returned zero active translations"
+    ],
+    "next_command": "show running-config | include ip nat",
+    "suggested_fix": [
+      "R1(config)# interface GigabitEthernet0/0",
+      "R1(config-if)# no ip nat outside",
+      "R1(config-if)# ip nat inside",
+      "R1(config)# interface GigabitEthernet0/1",
+      "R1(config-if)# no ip nat inside",
+      "R1(config-if)# ip nat outside",
+      "R1(config-if)# end"
+    ],
+    "human_correction": "NAT inside and outside interface assignments were inverted (Gi0/0 outside vs Gi0/1 inside)",
+    "corrected_diagnosis": "NAT inside and outside interface assignments were inverted (Gi0/0 outside vs Gi0/1 inside)",
+    "reason": "Completely incorrect diagnosis. Empty NAT table was caused by inverted interface statements, not ISP outage.",
+    "reason_for_correction": "AI assumed upstream packet drop because translation table was empty rather than inspecting interface NAT roles.",
+    "reviewer_notes": "NAT cannot build translations when ingress LAN traffic arrives on an interface marked 'ip nat outside'.",
+    "final_resolution": "Corrected NAT interface roles on Gi0/0 and Gi0/1; translation table populated with 24 active sessions.",
+    "reviewer": "Principal Network Architect",
+    "timestamp": "2026-08-30T18:15:00.000Z"
+  }
+]

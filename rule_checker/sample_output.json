@@ -1,0 +1,59 @@
+{
+  "status": "FAIL",
+  "overall_status": "FAIL",
+  "passed": 4,
+  "failed": 2,
+  "warnings": 0,
+  "total_checks": 6,
+  "execution_time_ms": 1.45,
+  "issues": [
+    {
+      "type": "WRONG_SUBNET_MASK",
+      "severity": "HIGH",
+      "message": "Host IP 192.168.10.45/255.255.255.0 resides in network 192.168.10.0/24, which does not contain Gateway IP 192.168.20.1 (Subnet Mismatch)"
+    },
+    {
+      "type": "GATEWAY_MISMATCH",
+      "severity": "HIGH",
+      "message": "Configured Default Gateway 192.168.20.1 is outside host subnet 192.168.10.0/24"
+    }
+  ],
+  "checks": [
+    {
+      "check": "Duplicate IP Detection",
+      "status": "PASS",
+      "evidence": "No duplicate IP addresses detected across inspected devices or conflict tables.",
+      "severity": "INFO"
+    },
+    {
+      "check": "Subnet Mask Validation",
+      "status": "FAIL",
+      "evidence": "Host IP 192.168.10.45/255.255.255.0 resides in network 192.168.10.0/24, which does not contain Gateway IP 192.168.20.1 (Subnet Mismatch)",
+      "severity": "HIGH"
+    },
+    {
+      "check": "Default Gateway Reachability",
+      "status": "FAIL",
+      "evidence": "Configured Default Gateway 192.168.20.1 is outside host subnet 192.168.10.0/24",
+      "severity": "HIGH"
+    },
+    {
+      "check": "Interface Operational Status",
+      "status": "PASS",
+      "evidence": "All inspected interfaces are up and line protocols are operational.",
+      "severity": "INFO"
+    },
+    {
+      "check": "VLAN & Trunk Configuration",
+      "status": "PASS",
+      "evidence": "VLAN database and 802.1Q trunk tagging configurations are consistent.",
+      "severity": "INFO"
+    },
+    {
+      "check": "Routing & Reachability",
+      "status": "PASS",
+      "evidence": "Routing table entries and dynamic routing adjacencies are operational.",
+      "severity": "INFO"
+    }
+  ]
+}

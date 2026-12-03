@@ -1,0 +1,14 @@
+{
+  "name": "netaegis-ai",
+  "version": "2.0.0",
+  "description": "NetAegis AI - Intelligent Cisco Network Diagnostics & Verification Platform",
+  "private": true,
+  "scripts": {
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm run dev",
+    "test:e2e": "node test_e2e.js",
+    "test:checker": "python -m unittest rule_checker/test_checker.py",
+    "generate:docs": "python generate_docs.py",
+    "generate:evidence": "python generate_evidence.py"
+  }
+}

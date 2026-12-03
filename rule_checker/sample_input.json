@@ -1,0 +1,7 @@
+{
+  "case_id": "CASE-005",
+  "title": "Workstation Configured with IP Outside Default Gateway Subnet",
+  "symptom": "Host PC-A (192.168.10.45/24) cannot reach default gateway or any remote subnets.",
+  "topology_notes": "Topology: Host PC-A connected to Switch-1 Fa0/4. Router R1 sub-interface Gi0/0.10 is gateway 192.168.20.1/24.",
+  "show_output": "PC-A> ipconfig\nIP Address......................: 192.168.10.45\nSubnet Mask.....................: 255.255.255.0\nDefault Gateway.................: 192.168.20.1\n\nR1# show ip interface brief\nInterface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0.10  192.168.20.1    YES manual up                    up"
+}
